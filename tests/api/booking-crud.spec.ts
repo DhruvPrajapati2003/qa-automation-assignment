@@ -93,7 +93,7 @@ test.describe('Booking API - happy path', () => {
     const { bookingid } = await createBooking();
 
     const deleteResponse = await bookingClient.deleteBooking(bookingid, { token: authToken });
-    // Restful-Booker documents 201 Created for a successful delete (see docs/api-observations.md)
+    // Restful-Booker documents 201 Created for a successful delete (see docs/API_OBSERVATIONS.md)
     expect(deleteResponse.status()).toBe(201);
 
     const getResponse = await bookingClient.getBooking(bookingid);

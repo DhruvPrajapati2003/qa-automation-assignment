@@ -3,7 +3,7 @@ import { buildBooking } from '../../src/api/bookingFactory';
 import { expectCreateBookingShape, expectJson } from '../../src/api/assertions';
 
 /**
- * These tests pin down API behaviour that looks unusual (details in docs/api-observations.md).
+ * These tests pin down API behaviour that looks unusual (details in docs/API_OBSERVATIONS.md).
  * They are NOT written as defects: the API docs do not define validation rules, so they assert
  * what the API currently does. If the behaviour changes, the test fails and someone decides
  * whether that change is intended.

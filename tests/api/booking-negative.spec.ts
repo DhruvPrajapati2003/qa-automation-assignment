@@ -57,7 +57,7 @@ test.describe('Booking API - authentication failures', () => {
   test('auth with bad credentials does not return a token', { tag: '@regression' }, async ({ bookingClient }) => {
     const response = await bookingClient.createToken(ENV.apiUsername, 'wrong-password');
 
-    // NOTE: the API answers 200 (not 401) with a reason - see docs/api-observations.md
+    // NOTE: the API answers 200 (not 401) with a reason - see docs/API_OBSERVATIONS.md
     const body = await expectJson(response, 200);
     expect(body).toEqual({ reason: 'Bad credentials' });
     expect(body).not.toHaveProperty('token');
@@ -78,7 +78,7 @@ test.describe('Booking API - missing ids', () => {
 
   test('PUT / PATCH / DELETE on a missing id are rejected', { tag: '@regression' }, async ({ bookingClient, authToken }) => {
     const auth = { token: authToken };
-    // The API answers 405 Method Not Allowed here rather than 404 (see docs/api-observations.md).
+    // The API answers 405 Method Not Allowed here rather than 404 (see docs/API_OBSERVATIONS.md).
     // We assert the documented current behaviour, and also that it is a client error.
     for (const response of [
       await bookingClient.updateBooking(MISSING_ID, buildBooking(), auth),
@@ -102,7 +102,7 @@ test.describe('Booking API - invalid payloads', () => {
     // safety net (registered before asserting): if the API ever accepts it, the record is still cleaned up
     if (response.ok()) trackForCleanup(((await response.json()) as { bookingid: number }).bookingid);
 
-    // Must not succeed. Currently 500 (a 400 would be more correct - see docs/api-observations.md)
+    // Must not succeed. Currently 500 (a 400 would be more correct - see docs/API_OBSERVATIONS.md)
     expect(response.ok()).toBe(false);
     expect(response.status()).toBe(500);
   });
