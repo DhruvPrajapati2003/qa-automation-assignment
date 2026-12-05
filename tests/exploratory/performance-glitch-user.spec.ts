@@ -2,14 +2,6 @@ import { test, expect } from '../../src/fixtures/ui.fixtures';
 import { USERS } from '../../src/data/users';
 import { SORT_OPTIONS } from '../../src/data/products';
 
-/**
- * BUG-02 (see docs/BUG_REPORTS.md): performance_glitch_user freezes the page for ~5s on
- * login, on every sort and when returning to the product list.
- *
- * A performance budget is used rather than a fixed wait. The budget (2s) is far from both the
- * normal value (~0.1s) and the defect (~5s), so normal network noise does not make it flaky.
- * Timing checks are environment-sensitive, so this lives in the exploratory project, not @smoke.
- */
 const BUDGET_MS = 2_000;
 
 test.describe('Known defects - performance_glitch_user', () => {
@@ -42,8 +34,6 @@ test.describe('Known defects - performance_glitch_user', () => {
     loginAs,
     inventoryPage,
   }) => {
-    // Not a defect check: proves the glitch is about speed, not correctness - and that
-    // web-first assertions handle a slow UI without any fixed wait.
     await loginAs(USERS.performanceGlitch);
     const expected = [...(await inventoryPage.getPrices())].sort((a, b) => a - b).map((p) => `$${p.toFixed(2)}`);
 

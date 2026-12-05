@@ -42,7 +42,6 @@ export class CartPage {
     await expect(this.item(productName)).toHaveCount(0);
   }
 
-  /** Verifies the cart contains exactly these products (names, prices and quantity 1), in order. */
   async expectContents(products: readonly Product[]): Promise<void> {
     await expect(this.items).toHaveCount(products.length);
     await expect(this.itemNames).toHaveText(products.map((p) => p.name));

@@ -31,7 +31,6 @@ export class InventoryPage {
     await expect(this.title).toHaveText('Products');
   }
 
-  /** A product card located by its visible name - independent of position in the list. */
   item(productName: string): Locator {
     return this.items.filter({
       has: this.page.getByTestId('inventory-item-name').getByText(productName, { exact: true }),
@@ -49,7 +48,6 @@ export class InventoryPage {
   async addToCart(...productNames: string[]): Promise<void> {
     for (const name of productNames) {
       await this.addToCartButton(name).click();
-      // web-first: wait until the UI has really registered the click
       await expect(this.removeButton(name)).toBeVisible();
     }
   }

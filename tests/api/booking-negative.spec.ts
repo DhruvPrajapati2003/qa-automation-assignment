@@ -3,7 +3,6 @@ import { buildBooking } from '../../src/api/bookingFactory';
 import { expectJson } from '../../src/api/assertions';
 import { ENV } from '../../src/config/env';
 
-// An id that does not exist. Restful-Booker ids are small sequential numbers.
 const MISSING_ID = 999_999_999;
 
 test.describe('Booking API - authentication failures', () => {
@@ -57,7 +56,6 @@ test.describe('Booking API - authentication failures', () => {
   test('auth with bad credentials does not return a token', { tag: '@regression' }, async ({ bookingClient }) => {
     const response = await bookingClient.createToken(ENV.apiUsername, 'wrong-password');
 
-    // NOTE: the API answers 200 (not 401) with a reason - see docs/API_OBSERVATIONS.md
     const body = await expectJson(response, 200);
     expect(body).toEqual({ reason: 'Bad credentials' });
     expect(body).not.toHaveProperty('token');
@@ -78,8 +76,7 @@ test.describe('Booking API - missing ids', () => {
 
   test('PUT / PATCH / DELETE on a missing id are rejected', { tag: '@regression' }, async ({ bookingClient, authToken }) => {
     const auth = { token: authToken };
-    // The API answers 405 Method Not Allowed here rather than 404 (see docs/API_OBSERVATIONS.md).
-    // We assert the documented current behaviour, and also that it is a client error.
+
     for (const response of [
       await bookingClient.updateBooking(MISSING_ID, buildBooking(), auth),
       await bookingClient.partialUpdateBooking(MISSING_ID, { firstname: 'x' }, auth),
@@ -99,10 +96,9 @@ test.describe('Booking API - invalid payloads', () => {
 
   test('create with required fields missing is rejected', { tag: '@regression' }, async ({ bookingClient, trackForCleanup }) => {
     const response = await bookingClient.createBooking({ firstname: 'OnlyFirstName' });
-    // safety net (registered before asserting): if the API ever accepts it, the record is still cleaned up
+
     if (response.ok()) trackForCleanup(((await response.json()) as { bookingid: number }).bookingid);
 
-    // Must not succeed. Currently 500 (a 400 would be more correct - see docs/API_OBSERVATIONS.md)
     expect(response.ok()).toBe(false);
     expect(response.status()).toBe(500);
   });

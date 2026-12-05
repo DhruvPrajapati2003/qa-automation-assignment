@@ -7,9 +7,7 @@ import { ENV } from '../config/env';
 
 interface ApiFixtures {
   bookingClient: BookingClient;
-  /** Creates a booking through the API and deletes it automatically after the test. */
   createBooking: (overrides?: Partial<Booking>) => Promise<CreateBookingResponse>;
-  /** Register an id created inside a test so it is deleted after the test. */
   trackForCleanup: (id: number) => void;
 }
 
@@ -18,7 +16,6 @@ interface ApiWorkerFixtures {
 }
 
 export const test = base.extend<ApiFixtures, ApiWorkerFixtures>({
-  // one token per worker is enough - avoids calling /auth before every test
   authToken: [
     async ({ playwright }, use) => {
       const request = await playwright.request.newContext({ baseURL: ENV.apiBaseUrl });
@@ -39,8 +36,6 @@ export const test = base.extend<ApiFixtures, ApiWorkerFixtures>({
     const ids = new Set<number>();
     await use((id) => ids.add(id));
 
-    // Teardown runs even if the test failed. 201 = deleted, 405 = already gone
-    // (e.g. the test deleted it itself), anything else is worth reporting.
     for (const id of ids) {
       const response = await bookingClient.deleteBooking(id, { token: authToken });
       expect([201, 405], `cleanup of booking ${id} returned ${response.status()}`).toContain(response.status());

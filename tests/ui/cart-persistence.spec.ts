@@ -3,7 +3,6 @@ import { PRODUCTS } from '../../src/data/products';
 
 const { backpack, fleeceJacket } = PRODUCTS;
 
-/** SauceDemo keeps the cart in localStorage, so it should survive a page reload. */
 test.describe('Cart after page reload', () => {
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();

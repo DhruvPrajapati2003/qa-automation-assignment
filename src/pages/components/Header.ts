@@ -1,6 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-/** Header shown on every page after login: cart icon, badge and burger menu. */
 export class Header {
   readonly cartLink: Locator;
   readonly cartBadge: Locator;
@@ -18,7 +17,6 @@ export class Header {
     await this.cartLink.click();
   }
 
-  /** count = 0 means the badge must not be rendered at all. */
   async expectCartCount(count: number): Promise<void> {
     if (count === 0) {
       await expect(this.cartBadge).toHaveCount(0);

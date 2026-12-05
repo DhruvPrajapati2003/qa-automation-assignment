@@ -1,7 +1,3 @@
-/**
- * Product catalogue as shown to standard_user. Used as the expected data
- * for cart / checkout assertions. If the catalogue changes, update it here only.
- */
 export interface Product {
   name: string;
   price: number;
@@ -16,7 +12,6 @@ export const PRODUCTS = {
   redTShirt: { name: 'Test.allTheThings() T-Shirt (Red)', price: 15.99 },
 } as const satisfies Record<string, Product>;
 
-/** Values of the sort dropdown on the inventory page. */
 export const SORT_OPTIONS = {
   nameAsc: { value: 'az', label: 'Name (A to Z)' },
   nameDesc: { value: 'za', label: 'Name (Z to A)' },

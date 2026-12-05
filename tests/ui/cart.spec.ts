@@ -7,7 +7,7 @@ test.describe('Cart', () => {
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();
     await inventoryPage.expectLoaded();
-    await inventoryPage.header.expectCartCount(0); // every test starts with an empty cart
+    await inventoryPage.header.expectCartCount(0);
   });
 
   test('adding products updates the badge and the cart contents', { tag: ['@smoke', '@regression'] }, async ({ inventoryPage, cartPage }) => {

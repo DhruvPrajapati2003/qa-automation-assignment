@@ -33,13 +33,12 @@ test.describe('Checkout', () => {
       await checkoutOverviewPage.expectLoaded();
       await expect(checkoutOverviewPage.itemNames).toHaveText(products.map((p) => p.name));
       await expect(checkoutOverviewPage.itemPrices).toHaveText(products.map((p) => formatPrice(p.price)));
-      // expected totals are calculated independently from the product data
       await checkoutOverviewPage.expectSummary(calculateOrder(products.map((p) => p.price), TAX_RATE));
 
       await checkoutOverviewPage.finish();
 
       await checkoutCompletePage.expectLoaded();
-      await checkoutCompletePage.header.expectCartCount(0); // cart is emptied after the order
+      await checkoutCompletePage.header.expectCartCount(0);
     });
   }
 

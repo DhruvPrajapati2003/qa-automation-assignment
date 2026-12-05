@@ -1,7 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import type { CustomerInfo } from '../data/checkout';
 
-/** Checkout step one: "Your Information". */
 export class CheckoutInfoPage {
   readonly title: Locator;
   readonly firstNameInput: Locator;
@@ -28,7 +27,6 @@ export class CheckoutInfoPage {
     await expect(this.title).toHaveText('Checkout: Your Information');
   }
 
-  /** Fills only the fields that are provided, so validation tests can leave fields empty. */
   async enterDetails(info: Partial<CustomerInfo>): Promise<void> {
     if (info.firstName !== undefined) await this.firstNameInput.fill(info.firstName);
     if (info.lastName !== undefined) await this.lastNameInput.fill(info.lastName);

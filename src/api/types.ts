@@ -1,6 +1,6 @@
 export interface BookingDates {
-  checkin: string; // YYYY-MM-DD
-  checkout: string; // YYYY-MM-DD
+  checkin: string;
+  checkout: string;
 }
 
 export interface Booking {

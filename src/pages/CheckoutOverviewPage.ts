@@ -2,7 +2,6 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import type { OrderSummary } from '../utils/money';
 import { formatPrice } from '../utils/money';
 
-/** Checkout step two: "Overview" with item total, tax and total. */
 export class CheckoutOverviewPage {
   readonly title: Locator;
   readonly itemNames: Locator;

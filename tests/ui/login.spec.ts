@@ -1,7 +1,6 @@
 import { test, expect } from '../../src/fixtures/ui.fixtures';
 import { USERS } from '../../src/data/users';
 
-// Login tests must start logged out, so they opt out of the shared storageState.
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('Login', () => {

@@ -43,7 +43,7 @@ test.describe('Checkout form validation', () => {
       await checkoutInfoPage.submit(info);
 
       await checkoutInfoPage.expectError(error);
-      await checkoutInfoPage.expectLoaded(); // user stays on step one
+      await checkoutInfoPage.expectLoaded();
     });
   }
 

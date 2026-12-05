@@ -18,7 +18,6 @@ export default tseslint.config(
       parserOptions: { projectService: true, tsconfigRootDir: rootDir },
     },
     rules: {
-      // the classic flaky-test bug: a promise (e.g. page.fill) that is never awaited
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/await-thenable': 'error',
     },
@@ -28,14 +27,12 @@ export default tseslint.config(
     ...playwright.configs['flat/recommended'],
     rules: {
       ...playwright.configs['flat/recommended'].rules,
-      'playwright/no-wait-for-timeout': 'error', // no fixed sleeps
+      'playwright/no-wait-for-timeout': 'error',
       'playwright/no-force-option': 'error',
       'playwright/prefer-web-first-assertions': 'error',
       'playwright/missing-playwright-await': 'error',
-      'playwright/no-conditional-in-test': 'off', // data-driven tests use small guards
-      // tags come from typed test-data tables, which the rule cannot evaluate statically
+      'playwright/no-conditional-in-test': 'off',
       'playwright/valid-test-tags': 'off',
-      // page-object helpers named expectXxx() contain web-first assertions
       'playwright/expect-expect': ['error', { assertFunctionPatterns: ['^expect[A-Z]'] }],
     },
   },

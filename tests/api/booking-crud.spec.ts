@@ -14,7 +14,7 @@ test.describe('Booking API - happy path', () => {
     expectCreateBookingShape(body);
     trackForCleanup(body.bookingid);
     expect(body.bookingid).toBeGreaterThan(0);
-    expect(body.booking).toEqual(payload); // server echoes exactly what we sent
+    expect(body.booking).toEqual(payload);
   });
 
   test('retrieve a booking by id', { tag: ['@smoke', '@regression'] }, async ({ bookingClient, createBooking }) => {
@@ -53,7 +53,6 @@ test.describe('Booking API - happy path', () => {
     const putBody = await expectJson(await bookingClient.updateBooking(bookingid, updated, { token: authToken }), 200);
     expect(putBody).toEqual(updated);
 
-    // verify it was really persisted, not just echoed back
     const getBody = await expectJson(await bookingClient.getBooking(bookingid), 200);
     expect(getBody).toEqual(updated);
   });
@@ -67,7 +66,7 @@ test.describe('Booking API - happy path', () => {
       200,
     );
 
-    const expected = { ...booking, ...patch }; // untouched fields must stay the same
+    const expected = { ...booking, ...patch };
     expect(patchBody).toEqual(expected);
     expect(await expectJson(await bookingClient.getBooking(bookingid), 200)).toEqual(expected);
   });
@@ -93,7 +92,7 @@ test.describe('Booking API - happy path', () => {
     const { bookingid } = await createBooking();
 
     const deleteResponse = await bookingClient.deleteBooking(bookingid, { token: authToken });
-    // Restful-Booker documents 201 Created for a successful delete (see docs/API_OBSERVATIONS.md)
+
     expect(deleteResponse.status()).toBe(201);
 
     const getResponse = await bookingClient.getBooking(bookingid);

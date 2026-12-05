@@ -14,14 +14,9 @@ interface UiFixtures {
   checkoutInfoPage: CheckoutInfoPage;
   checkoutOverviewPage: CheckoutOverviewPage;
   checkoutCompletePage: CheckoutCompletePage;
-  /** Logs in through the UI as the given user and waits for the inventory page. */
   loginAs: (username: Username) => Promise<InventoryPage>;
 }
 
-/**
- * Page objects are created per test (Playwright gives each test its own page),
- * so tests never share state through them.
- */
 export const test = base.extend<UiFixtures>({
   loginPage: async ({ page }, use) => use(new LoginPage(page)),
   inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),

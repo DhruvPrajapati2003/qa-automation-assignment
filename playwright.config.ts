@@ -1,16 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { ENV } from './src/config/env';
 
-/**
- * Projects
- *  - setup        : logs in once as standard_user and saves storageState (.auth/)
- *  - ui           : SauceDemo UI tests, reuse the saved storageState
- *  - exploratory  : confirmed defects found while exploring problem_user / performance_glitch_user
- *  - legacy       : the corrected "flaky" tests from the assignment appendix
- *  - api          : Restful-Booker API tests (no browser)
- *
- * Run a subset by tag:  npx playwright test --grep @smoke
- */
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -25,7 +15,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off',
-    testIdAttribute: 'data-test', // SauceDemo exposes stable data-test attributes
+    testIdAttribute: 'data-test',
   },
 
   projects: [
