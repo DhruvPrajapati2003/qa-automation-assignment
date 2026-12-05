@@ -1,0 +1,31 @@
+{
+  "name": "qa-automation-assignment",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript UI and API automation for SauceDemo and Restful-Booker",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "test:legacy": "playwright test --project=legacy",
+    "test:legacy:repeat": "playwright test tests/legacy --repeat-each=10 --workers=4",
+    "test:exploratory": "playwright test --project=exploratory",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "Dhruv Prajapati",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.60.0",
+    "@types/node": "^20.19.43",
+    "eslint": "^9.39.5",
+    "eslint-plugin-playwright": "^2.12.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

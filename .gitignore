@@ -1,0 +1,10 @@
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.auth/
+.env
+*.log
+# the assignment brief itself is not part of the solution
+*.pdf
